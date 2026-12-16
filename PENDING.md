@@ -11,4 +11,4 @@ Work put off for later.
   - File: `backend/src/modules/urls/urls.valiation.ts`.
   - Look up the `protocol` option of `z.url()` in the Zod docs.
   - Limit `originalUrl` to 2048 characters.
-  - Done when: `javascript:alert(1)` sent to `POST /urls` returns 400.
+  - Done when: `javascript:alert(1)` sent to `POST /api/urls` returns 400.

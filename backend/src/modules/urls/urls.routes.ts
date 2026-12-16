@@ -6,7 +6,10 @@ import validate from "../../middleware/validate.js";
 const urlRouter = Router();
 
 urlRouter.post("/", validate(createUrlSchema), UrlController.createUrl);
-urlRouter.get(
+
+export const redirectRouter = Router();
+
+redirectRouter.get(
     "/:shortcode",
     validate(redirectUrlParamsSchema, "params"),
     UrlController.redirectUrl,
