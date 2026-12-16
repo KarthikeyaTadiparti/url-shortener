@@ -1,6 +1,6 @@
 import { BASE62_CHARS } from "./constants.js";
 
-function decodeShortCode(code: string): number {
+export function decodeShortCode(code: string): number {
     let id = 0;
     let power = 0;
 

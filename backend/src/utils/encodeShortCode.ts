@@ -1,4 +1,3 @@
-import type { encode } from "node:punycode";
 import { BASE62_CHARS } from "./constants.js";
 
 const encodeShortCode = (id: number): string => {

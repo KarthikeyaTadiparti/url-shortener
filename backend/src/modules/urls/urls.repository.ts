@@ -1,13 +1,18 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../config/database.js";
 import { urlsTable } from "../../schema/urls.js";
-import AppError from "../../utils/AppError.js";
+import AppError from "../../utils/appError.js";
 
 class UrlRepository {
     async getNextId(): Promise<number> {
-        const result = await db.execute(sql`SELECT nextval('urls_id_seq') AS id`);
+        const result = await db.execute<{ id: string }>(sql`SELECT nextval('urls_id_seq') AS id`);
+        const [row] = result.rows;
 
-        return Number(result.rows[0].id);
+        if (!row) {
+            throw new AppError("Failed to generate URL id", 500);
+        }
+
+        return Number(row.id);
     }
 
     async insertUrl(id: number, url: string, shortCode: string) {

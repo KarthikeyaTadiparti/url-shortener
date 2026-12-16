@@ -1,4 +1,4 @@
-import AppError from "../../utils/AppError.js";
+import AppError from "../../utils/appError.js";
 import encodeShortCode from "../../utils/encodeShortCode.js";
 import UrlRepository from "./urls.repository.js";
 
