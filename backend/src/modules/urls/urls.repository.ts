@@ -15,13 +15,13 @@ class UrlRepository {
         return Number(row.id);
     }
 
-    async insertUrl(id: number, url: string, shortCode: string) {
+    async insertUrl(id: number, url: string, shortcode: string) {
         const [createdUrl] = await db
             .insert(urlsTable)
             .values({
                 id,
                 original_url: url,
-                short_code: shortCode,
+                short_code: shortcode,
             })
             .returning();
 
@@ -32,13 +32,19 @@ class UrlRepository {
         return createdUrl;
     }
 
-    async getOriginalUrl(shortCode: string): Promise<string | undefined> {
+    async findOriginalUrl(shortcode: string): Promise<string | undefined> {
         const [result] = await db
             .select({ originalUrl: urlsTable.original_url })
             .from(urlsTable)
-            .where(eq(urlsTable.short_code, shortCode));
+            .where(eq(urlsTable.short_code, shortcode));
 
         return result?.originalUrl;
+    }
+
+    async findUrlId(shortcode: string): Promise<number | undefined> {
+        const [url] = await db.select().from(urlsTable).where(eq(urlsTable.short_code, shortcode));
+
+        return url?.id;
     }
 }
 

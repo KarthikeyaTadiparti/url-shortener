@@ -1,10 +1,10 @@
 import type { RequestHandler } from "express";
-import UrlService from "./urls.service.js";
+import urlService from "./urls.service.js";
 
 class UrlController {
     createUrl: RequestHandler = async (req, res) => {
         const { originalUrl } = req.body;
-        const createdUrl = await UrlService.createUrl(originalUrl);
+        const createdUrl = await urlService.createUrl(originalUrl);
 
         req.log.info({ urlId: createdUrl.id }, "URL Created Successfully");
 
@@ -17,7 +17,7 @@ class UrlController {
 
     redirectUrl: RequestHandler<{ shortcode: string }> = async (req, res) => {
         const { shortcode } = req.params;
-        const originalUrl = await UrlService.fetchOriginalUrl(shortcode);
+        const originalUrl = await urlService.fetchOriginalUrl(shortcode);
 
         req.log.info({ shortcode }, "URL redirected successfully");
 

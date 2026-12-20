@@ -1,9 +1,10 @@
 import type { RequestHandler } from "express";
 import type { z } from "zod";
 
-type RequestSource = "body" | "params" | "query";
-
-const validate = (schema: z.ZodType, source: RequestSource = "body"): RequestHandler => {
+const validate = (
+    schema: z.ZodType,
+    source: "body" | "params" | "query" = "body",
+): RequestHandler => {
     return (req, _res, next) => {
         const result = schema.safeParse(req[source]);
 

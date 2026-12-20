@@ -8,7 +8,7 @@ Work put off for later.
   - Leave the two `console.error` calls in `backend/src/config/env.ts`. The logger imports `env`, so it is not available there.
 - [ ] **Allow only `http` and `https` URLs** (step 1.3, about 30 minutes)
   - Until then, `javascript:`, `data:` and `ftp:` URLs are accepted.
-  - File: `backend/src/modules/urls/urls.valiation.ts`.
+  - File: `backend/src/modules/urls/urls.validation.ts`.
   - Look up the `protocol` option of `z.url()` in the Zod docs.
   - Limit `originalUrl` to 2048 characters.
   - Done when: `javascript:alert(1)` sent to `POST /api/urls` returns 400.
